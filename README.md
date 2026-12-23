@@ -6,6 +6,8 @@ Stack : Next.js (App Router, TypeScript strict), Supabase (Postgres, Auth par id
 
 ## Démarrer en local
 
+Prérequis : Node 24 ou plus (`nvm use` lit `.nvmrc`).
+
 ```bash
 npm install
 npm run dev
@@ -33,8 +35,8 @@ Variables d'environnement à configurer dans **Site configuration → Environmen
 
 Rien à changer côté Supabase Auth après déploiement (pas d'email, pas de Site URL/Redirect URLs à tenir à jour).
 
-## Contrainte de conception : export futur vers les montres (FIT)
+## Contrainte de conception : export vers les montres (FIT)
 
-`bloc_seance` n'est volontairement pas un champ de texte libre : chaque colonne (type de bloc, condition de fin en distance ou en durée, cible en allure ou en FC avec borne basse et haute) est pensée pour être directement traduisible en une étape de workout au format FIT (Suunto, Garmin...). Rien de structurant dans une séance ne doit finir en texte libre — l'export n'est pas implémenté en V1, mais le modèle de données doit le permettre sans migration de refonte.
+`bloc_seance` n'est volontairement pas un champ de texte libre : chaque colonne (type de bloc, condition de fin en distance ou en durée, cible en allure ou en FC avec borne basse et haute) est pensée pour être directement traduisible en une étape de workout au format FIT (Suunto, Garmin...). Rien de structurant dans une séance ne doit finir en texte libre. L'export manuel d'un fichier `.fit` s'appuie directement sur ces colonnes (`lib/fit-export.ts`).
 
 Voir [CLAUDE.md](./CLAUDE.md) pour l'architecture et le modèle de données complets.

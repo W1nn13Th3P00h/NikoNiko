@@ -46,7 +46,7 @@ export async function updateNote(
   return {};
 }
 
-export async function deleteNote(noteId: string, athleteId: string): Promise<{ error?: string }> {
+export async function deleteNote(noteId: string): Promise<{ error?: string }> {
   const supabase = await createClient();
   const { error } = await supabase.from("note_calendrier").delete().eq("id", noteId);
 

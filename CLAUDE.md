@@ -14,6 +14,13 @@ Application privée de suivi de plans d'entraînement en course à pied. Un coac
 - Next.js (App Router, TypeScript strict, React Server Components par défaut, Server Actions pour les mutations)
 - Supabase : Postgres + Auth (identifiant + mot de passe) + Row Level Security
 - date-fns, timezone Europe/Paris, semaines commençant le lundi
+- Node 24 LTS (`.nvmrc`, `engines`, `NODE_VERSION` dans `netlify.toml`, à faire évoluer ensemble)
+
+Points d'attention sur les dépendances :
+
+- TypeScript reste en 6.0 et ESLint en 9 : `typescript-eslint` et les plugins tirés par `eslint-config-next` ne prennent pas encore en charge TypeScript 7 ni ESLint 10.
+- `web-push` 4 n'a que des exports nommés, alors que `@types/web-push` décrit encore la v3 et son export par défaut : un `import webpush from "web-push"` passe le typage mais casse à l'exécution.
+- CLI Supabase 3 : les commandes `db`, `migration` et `gen types` ciblent la base locale par défaut, ajouter `--remote` pour agir sur le projet distant.
 
 Pas de state manager global tant que le besoin n'est pas prouvé.
 
