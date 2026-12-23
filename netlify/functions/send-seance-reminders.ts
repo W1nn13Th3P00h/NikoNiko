@@ -2,7 +2,7 @@ import type { Config } from "@netlify/functions";
 import { createClient } from "@supabase/supabase-js";
 import { TZDate } from "@date-fns/tz";
 import { addDays, format } from "date-fns";
-import webpush from "web-push";
+import { sendNotification, setVapidDetails } from "web-push";
 import type { Database } from "../../lib/database.types";
 
 // Self-contained on purpose: bundled separately from the Next.js app by
@@ -36,7 +36,7 @@ export default async function handler() {
     { auth: { autoRefreshToken: false, persistSession: false } }
   );
 
-  webpush.setVapidDetails(
+  setVapidDetails(
     process.env.VAPID_SUBJECT!,
     process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY!,
     process.env.VAPID_PRIVATE_KEY!
@@ -90,7 +90,7 @@ export default async function handler() {
     let sentAtLeastOnce = false;
     for (const sub of subscriptions) {
       try {
-        await webpush.sendNotification(
+        await sendNotification(
           { endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } },
           payload
         );
