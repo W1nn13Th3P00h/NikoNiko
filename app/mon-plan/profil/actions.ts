@@ -98,10 +98,7 @@ export async function updateOwnPerformance(
   return {};
 }
 
-export async function deleteOwnPerformance(
-  performanceId: string,
-  _athleteId: string
-): Promise<{ error?: string }> {
+export async function deleteOwnPerformance(performanceId: string): Promise<{ error?: string }> {
   const athlete = await getCurrentAthlete();
   if (!athlete) return { error: "Non connecté." };
 
@@ -195,10 +192,7 @@ export async function updateOwnCompetition(
   return {};
 }
 
-export async function deleteOwnCompetition(
-  competitionId: string,
-  _athleteId: string
-): Promise<{ error?: string }> {
+export async function deleteOwnCompetition(competitionId: string): Promise<{ error?: string }> {
   const athlete = await getCurrentAthlete();
   if (!athlete) return { error: "Non connecté." };
 
